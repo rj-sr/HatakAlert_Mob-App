@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:HatakAlert_Mob_App.Models"
+             xmlns:viewModels="clr-namespace:HatakAlert_Mob_App.ViewModels"
+             x:Class="HatakAlert_Mob_App.Views.PhotoEvidencePage"
+             x:Name="EvidencePage"
+             x:DataType="viewModels:PhotoEvidenceViewModel"
+             BackgroundColor="#F7F7F7">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24,25,24,22" Spacing="14">
+            <Grid ColumnDefinitions="40,*">
+                <Label Text="&#x2190;" FontSize="27" TextColor="#111111" VerticalTextAlignment="Center">
+                    <Label.GestureRecognizers><TapGestureRecognizer Command="{Binding BackCommand}" /></Label.GestureRecognizers>
+                </Label>
+                <Label Grid.Column="1" Text="Photo Evidence" TextColor="#062677" FontSize="18" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+            </Grid>
+
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="3">
+                <Label Text="Reference No.:" FontSize="11" TextColor="#333333" />
+                <Label Text="{Binding ReferenceNumber}" FontSize="11" FontAttributes="Bold" TextColor="#111111" />
+            </HorizontalStackLayout>
+
+            <Border Padding="24,13" BackgroundColor="#062677" StrokeThickness="0">
+                <Border.StrokeShape><RoundRectangle CornerRadius="5" /></Border.StrokeShape>
+                <Grid RowDefinitions="54,48" ColumnDefinitions="*,*">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="PLATE NUMBER" TextColor="#8098D2" FontSize="7" />
+                        <Label Text="{Binding PlateNumber}" TextColor="White" FontSize="22" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1" Padding="18,0,0,0" Spacing="4">
+                        <Label Text="STATUS" TextColor="#8098D2" FontSize="7" />
+                        <Border Padding="7,3" BackgroundColor="#F4C800" StrokeThickness="0" HorizontalOptions="Start">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="3" /></Border.StrokeShape>
+                            <Label Text="{Binding PaymentStatus}" TextColor="#7A6400" FontSize="8" />
+                        </Border>
+                    </VerticalStackLayout>
+                    <Grid Grid.Row="1" ColumnDefinitions="24,*">
+                        <Label Text="&#x1F697;" FontSize="15" TextColor="White" VerticalTextAlignment="Center" />
+                        <Label Grid.Column="1" Text="{Binding VehicleDescription}" TextColor="White" FontSize="9" FontAttributes="Bold" VerticalTextAlignment="Center" />
+                    </Grid>
+                    <Grid Grid.Row="1" Grid.Column="1" ColumnDefinitions="24,*" Padding="18,0,0,0">
+                        <Label Text="&#x1F4C5;" FontSize="15" TextColor="White" VerticalTextAlignment="Center" />
+                        <Label Grid.Column="1" Text="{Binding TowedOn}" TextColor="White" FontSize="9" FontAttributes="Bold" VerticalTextAlignment="Center" />
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <VerticalStackLayout Margin="0,6,0,0" Spacing="0">
+                <Label Text="EVIDENCE PHOTOS" TextColor="#062677" FontSize="12" FontAttributes="Bold" />
+                <Label Text="These photos were taken during the towing operation." TextColor="#707A8C" FontSize="7" />
+            </VerticalStackLayout>
+
+            <Border HeightRequest="145" BackgroundColor="#DCDCDC" StrokeThickness="0">
+                <Border.StrokeShape><RoundRectangle CornerRadius="5" /></Border.StrokeShape>
+                <Image Source="{Binding CurrentPhotoUrl}" Aspect="AspectFill" />
+            </Border>
+
+            <Grid ColumnDefinitions="20,*,20" ColumnSpacing="8">
+                <Label Text="&#x2039;" FontSize="30" TextColor="#111111" VerticalTextAlignment="Center" HorizontalTextAlignment="Center">
+                    <Label.GestureRecognizers><TapGestureRecognizer Command="{Binding PreviousPhotoCommand}" /></Label.GestureRecognizers>
+                </Label>
+                <HorizontalStackLayout Grid.Column="1"
+                                       BindableLayout.ItemsSource="{Binding Photos}"
+                                       Spacing="8"
+                                       HorizontalOptions="Center">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="models:EvidencePhotoItem">
+                            <Border WidthRequest="74" HeightRequest="54" Stroke="{Binding BorderColor}" StrokeThickness="2" BackgroundColor="#DDDDDD">
+                                <Border.StrokeShape><RoundRectangle CornerRadius="5" /></Border.StrokeShape>
+                                <Image Source="{Binding Url}" Aspect="AspectFill" Opacity="{Binding ImageOpacity}" />
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding Source={x:Reference EvidencePage}, Path=BindingContext.SelectPhotoCommand}"
+                                                          CommandParameter="{Binding .}" />
+                                </Border.GestureRecognizers>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </HorizontalStackLayout>
+                <Label Grid.Column="2" Text="&#x203A;" FontSize="30" TextColor="#111111" VerticalTextAlignment="Center" HorizontalTextAlignment="Center">
+                    <Label.GestureRecognizers><TapGestureRecognizer Command="{Binding NextPhotoCommand}" /></Label.GestureRecognizers>
+                </Label>
+            </Grid>
+
+            <Border Margin="7,12,7,0" Padding="16,14" BackgroundColor="White" Stroke="#ECECEC" StrokeThickness="1">
+                <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                <Border.Shadow><Shadow Brush="#55000000" Offset="0,2" Radius="3" Opacity="0.35" /></Border.Shadow>
+                <VerticalStackLayout Spacing="13">
+                    <Label Text="PHOTO DETAILS" TextColor="#062677" FontSize="12" FontAttributes="Bold" />
+                    <Grid ColumnDefinitions="26,2*,3*">
+                        <Label Text="&#x25A3;" TextColor="#222222" FontSize="13" />
+                        <Label Grid.Column="1" Text="Captured On" TextColor="#666666" FontSize="9" />
+                        <Label Grid.Column="2" Text="{Binding CapturedOn}" TextColor="#062677" FontSize="9" />
+                    </Grid>
+                    <Grid ColumnDefinitions="26,2*,3*">
+                        <Label Text="&#x265F;" TextColor="#222222" FontSize="13" />
+                        <Label Grid.Column="1" Text="Captured by" TextColor="#666666" FontSize="9" />
+                        <Label Grid.Column="2" Text="{Binding CapturedBy}" TextColor="#062677" FontSize="9" />
+                    </Grid>
+                    <Grid ColumnDefinitions="26,2*,3*">
+                        <Label Text="&#x2316;" TextColor="#222222" FontSize="13" />
+                        <Label Grid.Column="1" Text="Towing Location" TextColor="#666666" FontSize="9" />
+                        <Label Grid.Column="2" Text="{Binding TowingLocation}" TextColor="#062677" FontSize="9" />
+                    </Grid>
+                    <Grid ColumnDefinitions="26,2*,3*">
+                        <Label Text="&#x25A4;" TextColor="#222222" FontSize="13" />
+                        <Label Grid.Column="1" Text="Violation" TextColor="#666666" FontSize="9" />
+                        <Label Grid.Column="2" Text="{Binding Violation}" TextColor="#062677" FontSize="9" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

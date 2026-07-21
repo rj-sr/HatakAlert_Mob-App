@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:HatakAlert_Mob_App"
+             xmlns:viewModels="clr-namespace:HatakAlert_Mob_App.ViewModels"
+             x:Class="HatakAlert_Mob_App.Views.SearchPlatePage"
+             x:DataType="viewModels:SearchPlateViewModel"
+             Title="SearchPlate"
+             BackgroundColor="White">
+
+    <Grid RowDefinitions="144,*">
+        <Border Grid.Row="0"
+                Padding="26,10,26,18"
+                StrokeThickness="0">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="0,0,10,10" />
+            </Border.StrokeShape>
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Color="#073CFA" Offset="0" />
+                    <GradientStop Color="#7A2498" Offset="0.48" />
+                    <GradientStop Color="#FF101B" Offset="1" />
+                </LinearGradientBrush>
+            </Border.Background>
+
+            <Grid RowDefinitions="23,55,34">
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="3">
+                    <local:HomeIconView Icon="Logo"
+                                        WidthRequest="18"
+                                        HeightRequest="18"
+                                        TintColor="White" />
+                    <Label Text="HatakAlert"
+                           TextColor="White"
+                           FontSize="12"
+                           FontAttributes="Bold"
+                           VerticalTextAlignment="Center" />
+                </HorizontalStackLayout>
+
+                <Grid Grid.Row="1" ColumnDefinitions="*,38">
+                    <VerticalStackLayout VerticalOptions="Center" Spacing="2">
+                        <Label Text="Welcome,"
+                               TextColor="White"
+                               FontSize="11" />
+                        <Label Text="{Binding UserName}"
+                               TextColor="White"
+                               FontSize="18"
+                               FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                    <Border Grid.Column="1"
+                            WidthRequest="28"
+                            HeightRequest="28"
+                            BackgroundColor="#55FFFFFF"
+                            StrokeThickness="0"
+                            HorizontalOptions="End"
+                            VerticalOptions="Center">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                        <local:HomeIconView Icon="Bell"
+                                            WidthRequest="15"
+                                            HeightRequest="15"
+                                            TintColor="White"
+                                            HorizontalOptions="Center"
+                                            VerticalOptions="Center" />
+                    </Border>
+                </Grid>
+
+                <Border Grid.Row="2"
+                        Padding="10,0"
+                        BackgroundColor="#30FFFFFF"
+                        StrokeThickness="0">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="7" /></Border.StrokeShape>
+                    <Grid ColumnDefinitions="22,*">
+                        <local:HomeIconView Icon="Search"
+                                            WidthRequest="14"
+                                            HeightRequest="14"
+                                            TintColor="White"
+                                            VerticalOptions="Center" />
+                        <Entry Grid.Column="1"
+                               Text="{Binding PlateNumber}"
+                               Placeholder="Search plate number"
+                               PlaceholderColor="#C8D1FF"
+                               TextColor="White"
+                               FontSize="11"
+                               MinimumHeightRequest="0"
+                               ReturnType="Search"
+                               ReturnCommand="{Binding SearchCommand}" />
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+
+        <VerticalStackLayout Grid.Row="1"
+                             Padding="26,16,26,0"
+                             Spacing="12">
+            <Label Text="Please enter a valid plate number."
+                   IsVisible="{Binding IsInvalid}"
+                   TextColor="#FF1B2A"
+                   FontSize="11"
+                   HorizontalTextAlignment="Center" />
+
+            <Label Text="Enter the plate number of the vehicle you are looking&#10;for."
+                   TextColor="#536078"
+                   FontSize="10"
+                   LineHeight="1.15" />
+
+            <Border IsVisible="{Binding IsSuccess}"
+                    Margin="10,0"
+                    Padding="16,12"
+                    BackgroundColor="#D5F2DC"
+                    StrokeThickness="0">
+                <Border.StrokeShape><RoundRectangle CornerRadius="9" /></Border.StrokeShape>
+                <Grid RowDefinitions="Auto,34" RowSpacing="10">
+                    <Grid ColumnDefinitions="28,*,96" ColumnSpacing="8">
+                        <Border WidthRequest="24"
+                                HeightRequest="24"
+                                BackgroundColor="Transparent"
+                                Stroke="#12B83F"
+                                StrokeThickness="2"
+                                VerticalOptions="Start">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="12" /></Border.StrokeShape>
+                            <Label Text="✓"
+                                   TextColor="#12B83F"
+                                   FontSize="14"
+                                   FontAttributes="Bold"
+                                   HorizontalTextAlignment="Center"
+                                   VerticalTextAlignment="Center" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1" Spacing="1">
+                            <Label Text="Towing record found"
+                                   TextColor="#12A83A"
+                                   FontSize="12"
+                                   FontAttributes="Bold" />
+                            <Label Text="{Binding VehicleDescription}"
+                                   TextColor="#12A83A"
+                                   FontSize="9" />
+                            <Label Text="{Binding TowDate}"
+                                   Margin="0,17,0,0"
+                                   TextColor="#23B34A"
+                                   FontSize="8" />
+                        </VerticalStackLayout>
+                        <Border Grid.Column="2"
+                                HeightRequest="20"
+                                Padding="7,0"
+                                BackgroundColor="#FFF1B8"
+                                StrokeThickness="0"
+                                VerticalOptions="End">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
+                            <Label Text="{Binding PaymentStatus}"
+                                   TextColor="#E5AD00"
+                                   FontSize="7"
+                                   HorizontalTextAlignment="Center"
+                                   VerticalTextAlignment="Center" />
+                        </Border>
+                    </Grid>
+
+                    <Border Grid.Row="1"
+                            BackgroundColor="#12B83F"
+                            StrokeThickness="0">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="7" /></Border.StrokeShape>
+                        <Label Text="View tow record"
+                               TextColor="White"
+                               FontSize="11"
+                               FontAttributes="Bold"
+                               HorizontalTextAlignment="Center"
+                               VerticalTextAlignment="Center" />
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding ViewTowRecordCommand}" />
+                        </Border.GestureRecognizers>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <Border IsVisible="{Binding IsNoRecord}"
+                    Margin="10,0"
+                    Padding="16,14"
+                    BackgroundColor="#FFF2BF"
+                    StrokeThickness="0">
+                <Border.StrokeShape><RoundRectangle CornerRadius="9" /></Border.StrokeShape>
+                <Grid ColumnDefinitions="28,*" ColumnSpacing="8">
+                    <Border WidthRequest="22"
+                            HeightRequest="22"
+                            BackgroundColor="Transparent"
+                            Stroke="#F4B900"
+                            StrokeThickness="2"
+                            VerticalOptions="Start">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="11" /></Border.StrokeShape>
+                        <Label Text="!"
+                               TextColor="#F4B900"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               HorizontalTextAlignment="Center"
+                               VerticalTextAlignment="Center" />
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" Spacing="6">
+                        <Label Text="No towing record found"
+                               TextColor="#E8AC00"
+                               FontSize="12"
+                               FontAttributes="Bold" />
+                        <Label Text="{Binding NoRecordMessage}"
+                               TextColor="#E8AC00"
+                               FontSize="8"
+                               LineHeight="1.15" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <Border Margin="32,0"
+                    HeightRequest="42"
+                    BackgroundColor="#0B45ED"
+                    StrokeThickness="0">
+                <Border.StrokeShape><RoundRectangle CornerRadius="7" /></Border.StrokeShape>
+                <Grid>
+                    <Label Text="Search vehicle"
+                           IsVisible="{Binding IsNotLoading}"
+                           TextColor="White"
+                           FontSize="12"
+                           FontAttributes="Bold"
+                           HorizontalTextAlignment="Center"
+                           VerticalTextAlignment="Center" />
+                    <ActivityIndicator IsVisible="{Binding IsLoading}"
+                                       IsRunning="{Binding IsLoading}"
+                                       Color="White"
+                                       WidthRequest="18"
+                                       HeightRequest="18"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center" />
+                </Grid>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding SearchCommand}" />
+                </Border.GestureRecognizers>
+            </Border>
+
+            <Label Text="Back"
+                   TextColor="#A0A4AD"
+                   FontSize="10"
+                   HorizontalTextAlignment="Center">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding BackCommand}" />
+                </Label.GestureRecognizers>
+            </Label>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

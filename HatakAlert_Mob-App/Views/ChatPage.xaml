@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:HatakAlert_Mob_App.Models"
+             xmlns:viewModels="clr-namespace:HatakAlert_Mob_App.ViewModels"
+             x:Class="HatakAlert_Mob_App.Views.ChatPage"
+             x:DataType="viewModels:ChatViewModel"
+             Title="Chatbot">
+
+    <Grid Padding="20,10,20,28"
+          RowDefinitions="42,*,Auto,58"
+          RowSpacing="10">
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Color="#CEDAFF" Offset="0" />
+                <GradientStop Color="#EEF0FF" Offset="0.48" />
+                <GradientStop Color="#FFDADD" Offset="1" />
+            </LinearGradientBrush>
+        </Grid.Background>
+
+        <Border Grid.Row="0"
+                WidthRequest="30"
+                HeightRequest="30"
+                HorizontalOptions="Start"
+                BackgroundColor="#DDF0FF"
+                StrokeThickness="0">
+            <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+            <Label Text="‹"
+                   TextColor="#FF5865"
+                   FontSize="24"
+                   HorizontalTextAlignment="Center"
+                   VerticalTextAlignment="Center" />
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding BackCommand}" />
+            </Border.GestureRecognizers>
+        </Border>
+
+        <Label Grid.Row="1"
+               IsVisible="{Binding IsWelcome}"
+               Text="How can I help you today?"
+               TextColor="#192238"
+               FontSize="20"
+               HorizontalTextAlignment="Center"
+               VerticalTextAlignment="Center" />
+
+        <CollectionView Grid.Row="1"
+                        IsVisible="{Binding IsConversation}"
+                        ItemsSource="{Binding Messages}"
+                        SelectionMode="None"
+                        VerticalScrollBarVisibility="Never">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:ChatMessage">
+                    <Grid>
+                        <Border IsVisible="{Binding IsAssistant}"
+                                MaximumWidthRequest="245"
+                                Padding="12,10"
+                                HorizontalOptions="Start"
+                                BackgroundColor="#FF131B"
+                                StrokeThickness="0">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="9" /></Border.StrokeShape>
+                            <Label Text="{Binding Text}"
+                                   TextColor="White"
+                                   FontSize="11"
+                                   LineHeight="1.15" />
+                        </Border>
+
+                        <Border IsVisible="{Binding IsUser}"
+                                MaximumWidthRequest="210"
+                                Padding="14,9"
+                                HorizontalOptions="End"
+                                BackgroundColor="#0645F4"
+                                StrokeThickness="0">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="9" /></Border.StrokeShape>
+                            <Label Text="{Binding Text}"
+                                   TextColor="White"
+                                   FontSize="11"
+                                   HorizontalTextAlignment="Center" />
+                        </Border>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <VerticalStackLayout Grid.Row="2"
+                             IsVisible="{Binding IsWelcome}"
+                             Spacing="8">
+            <Button Text="Find My Vehicle"
+                    Command="{Binding PromptCommand}"
+                    CommandParameter="Find my vehicle."
+                    HeightRequest="36"
+                    Padding="12,0"
+                    HorizontalOptions="Fill"
+                    BackgroundColor="#E1EEFF"
+                    TextColor="#111827"
+                    FontSize="11"
+                    CornerRadius="5" />
+            <Button Text="Check Tow Status"
+                    Command="{Binding PromptCommand}"
+                    CommandParameter="Check tow status."
+                    HeightRequest="36"
+                    Padding="12,0"
+                    HorizontalOptions="Fill"
+                    BackgroundColor="#E1EEFF"
+                    TextColor="#111827"
+                    FontSize="11"
+                    CornerRadius="5" />
+            <Button Text="How Do I Claim My Vehicle?"
+                    Command="{Binding PromptCommand}"
+                    CommandParameter="How do I claim my vehicle?"
+                    HeightRequest="36"
+                    Padding="12,0"
+                    HorizontalOptions="Fill"
+                    BackgroundColor="#E1EEFF"
+                    TextColor="#111827"
+                    FontSize="11"
+                    CornerRadius="5" />
+        </VerticalStackLayout>
+
+        <FlexLayout Grid.Row="2"
+                    IsVisible="{Binding HasQuickReplies}"
+                    Direction="Row"
+                    Wrap="Wrap"
+                    JustifyContent="Start">
+            <Button Text="{Binding QuickReplyOne}"
+                    Command="{Binding PromptCommand}"
+                    CommandParameter="{Binding QuickReplyOne}"
+                    Margin="0,3,8,3"
+                    HeightRequest="32"
+                    Padding="14,0"
+                    BackgroundColor="#0645F4"
+                    TextColor="White"
+                    FontSize="10"
+                    CornerRadius="8" />
+            <Button Text="{Binding QuickReplyTwo}"
+                    IsVisible="{Binding HasQuickReplyTwo}"
+                    Command="{Binding PromptCommand}"
+                    CommandParameter="{Binding QuickReplyTwo}"
+                    Margin="0,3,8,3"
+                    HeightRequest="32"
+                    Padding="14,0"
+                    BackgroundColor="#F3F5FF"
+                    BorderColor="#0645F4"
+                    BorderWidth="1"
+                    TextColor="#0645F4"
+                    FontSize="10"
+                    CornerRadius="8" />
+            <Button Text="{Binding QuickReplyThree}"
+                    IsVisible="{Binding HasQuickReplyThree}"
+                    Command="{Binding PromptCommand}"
+                    CommandParameter="{Binding QuickReplyThree}"
+                    Margin="0,3,8,3"
+                    HeightRequest="32"
+                    Padding="14,0"
+                    BackgroundColor="#F3F5FF"
+                    BorderColor="#0645F4"
+                    BorderWidth="1"
+                    TextColor="#0645F4"
+                    FontSize="10"
+                    CornerRadius="8" />
+        </FlexLayout>
+
+        <Border Grid.Row="3"
+                HeightRequest="42"
+                Padding="12,0,5,0"
+                BackgroundColor="White"
+                StrokeThickness="0"
+                VerticalOptions="Center">
+            <Border.StrokeShape><RoundRectangle CornerRadius="9" /></Border.StrokeShape>
+            <Grid ColumnDefinitions="*,38">
+                <Entry Text="{Binding MessageText}"
+                       Placeholder="Send a message"
+                       PlaceholderColor="#A8A8A8"
+                       TextColor="#222222"
+                       FontSize="11"
+                       MinimumHeightRequest="0"
+                       ReturnType="Send"
+                       ReturnCommand="{Binding SendCommand}" />
+                <Button Grid.Column="1"
+                        Text="➤"
+                        Command="{Binding SendCommand}"
+                        Padding="0"
+                        WidthRequest="34"
+                        HeightRequest="34"
+                        BackgroundColor="Transparent"
+                        TextColor="#0645F4"
+                        FontSize="21" />
+            </Grid>
+        </Border>
+    </Grid>
+</ContentPage>

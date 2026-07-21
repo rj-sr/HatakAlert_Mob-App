@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:HatakAlert_Mob_App.Models"
+             xmlns:viewModels="clr-namespace:HatakAlert_Mob_App.ViewModels"
+             x:Class="HatakAlert_Mob_App.Views.PaymentPage"
+             x:DataType="viewModels:PaymentViewModel"
+             BackgroundColor="White">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="14,18,14,28" Spacing="14">
+            <Grid HeightRequest="34" ColumnDefinitions="28,*">
+                <Label Text="‹" TextColor="#FF1825" FontSize="27" VerticalTextAlignment="Center">
+                    <Label.GestureRecognizers><TapGestureRecognizer Command="{Binding BackCommand}" /></Label.GestureRecognizers>
+                </Label>
+                <Label Grid.Column="1"
+                       Text="eGOVPAY · Official Government Payment Portal"
+                       TextColor="#111318"
+                       FontSize="12"
+                       FontAttributes="Bold"
+                       VerticalTextAlignment="Center" />
+            </Grid>
+
+            <Border Padding="18,16" StrokeThickness="0">
+                <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="#073CFA" Offset="0" />
+                        <GradientStop Color="#7A2498" Offset="0.48" />
+                        <GradientStop Color="#FF101B" Offset="1" />
+                    </LinearGradientBrush>
+                </Border.Background>
+                <VerticalStackLayout Spacing="6">
+                    <Label TextColor="#E4E8FF" FontSize="12">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="HatakAlert Towing Fee · " />
+                                <Span Text="{Binding PlateNumber}" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                    <Label Text="You are about to pay:" TextColor="#E4E8FF" FontSize="12" />
+                    <Label Text="{Binding TotalAmount}" TextColor="White" FontSize="23" FontAttributes="Bold" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Fee Breakdown" TextColor="#536078" FontFamily="OpenSansSemibold" FontSize="12" />
+
+            <Border Stroke="#D9DDE5" StrokeThickness="1" BackgroundColor="White">
+                <Border.StrokeShape><RoundRectangle CornerRadius="9" /></Border.StrokeShape>
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Fees}" Spacing="0">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="models:PaymentFee">
+                            <Grid Padding="14,0" HeightRequest="35" ColumnDefinitions="*,100">
+                                <BoxView Grid.ColumnSpan="2" HeightRequest="1" BackgroundColor="#E6E7EA" VerticalOptions="Start" />
+                                <Label Text="{Binding Label}" TextColor="#59657A" FontSize="9" VerticalTextAlignment="Center" />
+                                <Label Grid.Column="1" Text="{Binding AmountText}" TextColor="{Binding AmountColor}" FontSize="9" FontAttributes="Bold" VerticalTextAlignment="Center" />
+                            </Grid>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Payment Option" TextColor="#536078" FontFamily="OpenSansSemibold" FontSize="12" />
+
+            <Border Stroke="#D9DDE5" StrokeThickness="1" BackgroundColor="White">
+                <Border.StrokeShape><RoundRectangle CornerRadius="9" /></Border.StrokeShape>
+                <CollectionView ItemsSource="{Binding PaymentMethods}"
+                                SelectedItem="{Binding SelectedPaymentMethod}"
+                                SelectionMode="Single"
+                                HeightRequest="44"
+                                VerticalScrollBarVisibility="Never">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:PaymentMethod">
+                            <Grid Padding="14,0" HeightRequest="44" ColumnDefinitions="34,*">
+                                <BoxView Grid.ColumnSpan="2" HeightRequest="1" BackgroundColor="#E6E7EA" VerticalOptions="Start" />
+                                <Border WidthRequest="19" HeightRequest="15" Stroke="#0B45ED" StrokeThickness="2" BackgroundColor="Transparent" VerticalOptions="Center">
+                                    <Border.StrokeShape><RoundRectangle CornerRadius="1" /></Border.StrokeShape>
+                                    <BoxView HeightRequest="2" BackgroundColor="#0B45ED" VerticalOptions="Start" Margin="0,3,0,0" />
+                                </Border>
+                                <Label Grid.Column="1" Text="{Binding Name}" TextColor="#111318" FontSize="10" FontAttributes="Bold" VerticalTextAlignment="Center" />
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Border>
+
+            <Grid Margin="40,8,40,0" ColumnDefinitions="*,Auto">
+                <Label Text="Total Fee" TextColor="#111318" FontSize="9" FontAttributes="Bold" />
+                <Label Grid.Column="1" Text="{Binding CompactTotal}" TextColor="#16A83A" FontSize="9" FontAttributes="Bold" />
+            </Grid>
+
+            <Border Margin="40,-7,40,0"
+                    HeightRequest="46"
+                    BackgroundColor="#0B45ED"
+                    StrokeThickness="0">
+                <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                <Grid>
+                    <Label Text="Proceed to Payment"
+                           IsVisible="{Binding IsNotLoading}"
+                           TextColor="White"
+                           FontSize="13"
+                           FontAttributes="Bold"
+                           HorizontalTextAlignment="Center"
+                           VerticalTextAlignment="Center" />
+                    <ActivityIndicator IsVisible="{Binding IsLoading}"
+                                       IsRunning="{Binding IsLoading}"
+                                       Color="White"
+                                       WidthRequest="19"
+                                       HeightRequest="19"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center" />
+                </Grid>
+                <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding ProceedCommand}" /></Border.GestureRecognizers>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

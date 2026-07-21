@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:HatakAlert_Mob_App"
+             xmlns:models="clr-namespace:HatakAlert_Mob_App.Models"
+             xmlns:viewModels="clr-namespace:HatakAlert_Mob_App.ViewModels"
+             x:Class="HatakAlert_Mob_App.Views.NotificationsPage"
+             x:DataType="viewModels:NotificationsViewModel"
+             Title="Notifications"
+             BackgroundColor="White">
+
+    <Grid RowDefinitions="180,*">
+        <Border Grid.Row="0"
+                Padding="28,12,28,22"
+                StrokeThickness="0">
+            <Border.StrokeShape><RoundRectangle CornerRadius="0,0,12,12" /></Border.StrokeShape>
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Color="#073CFA" Offset="0" />
+                    <GradientStop Color="#7A2498" Offset="0.48" />
+                    <GradientStop Color="#FF101B" Offset="1" />
+                </LinearGradientBrush>
+            </Border.Background>
+
+            <Grid RowDefinitions="28,72,40">
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="4">
+                    <local:HomeIconView Icon="Logo" WidthRequest="21" HeightRequest="21" TintColor="White" />
+                    <Label Text="HatakAlert" TextColor="White" FontSize="17" FontAttributes="Bold" VerticalTextAlignment="Center" />
+                </HorizontalStackLayout>
+
+                <Grid Grid.Row="1" ColumnDefinitions="*,42">
+                    <VerticalStackLayout VerticalOptions="Center" Spacing="3">
+                        <Label Text="Welcome," TextColor="White" FontSize="14" />
+                        <Label Text="{Binding UserName}" TextColor="White" FontSize="24" FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                    <Border Grid.Column="1" WidthRequest="34" HeightRequest="34" BackgroundColor="#55FFFFFF" StrokeThickness="0" HorizontalOptions="End" VerticalOptions="Center">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
+                        <local:HomeIconView Icon="Bell" WidthRequest="18" HeightRequest="18" TintColor="White" HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+                </Grid>
+
+                <Border Grid.Row="2" Padding="12,0" BackgroundColor="#30FFFFFF" StrokeThickness="0">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                    <Grid ColumnDefinitions="24,*">
+                        <local:HomeIconView Icon="Search" WidthRequest="15" HeightRequest="15" TintColor="White" VerticalOptions="Center" />
+                        <Entry Grid.Column="1"
+                               Text="{Binding SearchText}"
+                               Placeholder="Search plate number"
+                               PlaceholderColor="#C8D1FF"
+                               TextColor="White"
+                               FontSize="13"
+                               MinimumHeightRequest="0" />
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1" RowDefinitions="58,32,*">
+            <Grid Grid.Row="0" Padding="24,0" ColumnDefinitions="32,*,Auto">
+                <Label Text="‹" TextColor="#FF1825" FontSize="28" VerticalTextAlignment="Center">
+                    <Label.GestureRecognizers><TapGestureRecognizer Command="{Binding BackCommand}" /></Label.GestureRecognizers>
+                </Label>
+                <Label Grid.Column="1" Text="Notifications" TextColor="#101318" FontSize="17" FontAttributes="Bold" VerticalTextAlignment="Center" />
+                <Label Grid.Column="2" Text="Mark all as read" TextColor="#0B45ED" FontSize="11" VerticalTextAlignment="Center">
+                    <Label.GestureRecognizers><TapGestureRecognizer Command="{Binding MarkAllReadCommand}" /></Label.GestureRecognizers>
+                </Label>
+            </Grid>
+
+            <Label Grid.Row="1"
+                   Padding="58,0,0,0"
+                   Text="Today"
+                   TextColor="#536078"
+                   FontSize="13"
+                   FontAttributes="Bold"
+                   VerticalTextAlignment="Center" />
+
+            <CollectionView Grid.Row="2"
+                            ItemsSource="{Binding Notifications}"
+                            SelectionMode="None"
+                            VerticalScrollBarVisibility="Never">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:NotificationItem">
+                        <Grid Padding="58,14,34,14"
+                              MinimumHeightRequest="92"
+                              BackgroundColor="{Binding BackgroundColor}"
+                              ColumnDefinitions="30,*,50"
+                              ColumnSpacing="10">
+                            <Border WidthRequest="25"
+                                    HeightRequest="25"
+                                    Stroke="{Binding AccentColor}"
+                                    StrokeThickness="2"
+                                    BackgroundColor="Transparent"
+                                    VerticalOptions="Start">
+                                <Border.StrokeShape><RoundRectangle CornerRadius="13" /></Border.StrokeShape>
+                                <Label Text="{Binding IconText}"
+                                       TextColor="{Binding AccentColor}"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       HorizontalTextAlignment="Center"
+                                       VerticalTextAlignment="Center" />
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1" Spacing="3">
+                                <Label Text="{Binding Title}" TextColor="#0D1117" FontSize="15" FontAttributes="Bold" />
+                                <Label Text="{Binding Message}" TextColor="#59657A" FontSize="10" LineHeight="1.15" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="2" Text="{Binding TimeAgo}" TextColor="#8B95A7" FontSize="9" HorizontalTextAlignment="End" VerticalOptions="Start" />
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type viewModels:NotificationsViewModel}}, Path=NotificationTappedCommand}"
+                                    CommandParameter="{Binding .}" />
+                            </Grid.GestureRecognizers>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <ActivityIndicator Grid.Row="2"
+                               IsVisible="{Binding IsLoading}"
+                               IsRunning="{Binding IsLoading}"
+                               Color="#0B45ED"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center" />
+        </Grid>
+    </Grid>
+</ContentPage>

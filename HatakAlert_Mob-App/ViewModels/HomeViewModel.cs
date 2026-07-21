@@ -9,18 +9,20 @@ namespace HatakAlert_Mob_App.ViewModels;
 public sealed class HomeViewModel : INotifyPropertyChanged
 {
     private readonly IHomeService _homeService;
+    private readonly INavigationService _navigationService;
     private string _userName = string.Empty;
     private string _searchText = string.Empty;
     private RecentActivity? _recentActivity;
 
-    public HomeViewModel(IHomeService homeService)
+    public HomeViewModel(IHomeService homeService, INavigationService navigationService)
     {
         _homeService = homeService;
-        AskAiCommand = new Command(async () => await _homeService.AskHatakAiAsync("I can't find my vehicle."));
-        SearchPlateCommand = new Command(async () => await _homeService.SearchPlateAsync(SearchText));
+        _navigationService = navigationService;
+        AskAiCommand = new Command(async () => await _navigationService.GoToChatAsync());
+        SearchPlateCommand = new Command(async () => await _navigationService.GoToSearchPlateAsync());
         MyVehiclesCommand = new Command(async () => await _homeService.OpenMyVehiclesAsync());
-        TrackStatusCommand = new Command(async () => await _homeService.OpenTrackingAsync());
-        NotificationsCommand = new Command(async () => await _homeService.OpenNotificationsAsync());
+        TrackStatusCommand = new Command(async () => await _navigationService.GoToTrackedVehiclesAsync());
+        NotificationsCommand = new Command(async () => await _navigationService.GoToNotificationsAsync());
         ViewDetailsCommand = new Command(async () => await _homeService.OpenActivityDetailsAsync());
 
         _ = LoadDashboardAsync();

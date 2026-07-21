@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:HatakAlert_Mob_App.Models"
+             xmlns:viewModels="clr-namespace:HatakAlert_Mob_App.ViewModels"
+             x:Class="HatakAlert_Mob_App.Views.ReadyForReleasePage"
+             x:DataType="viewModels:ReadyForReleaseViewModel"
+             BackgroundColor="#F4F4F4">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24,24" Spacing="18">
+            <Grid ColumnDefinitions="40,*">
+                <Label Text="←" TextColor="#111" FontSize="26" VerticalTextAlignment="Center">
+                    <Label.GestureRecognizers><TapGestureRecognizer Command="{Binding BackCommand}" /></Label.GestureRecognizers>
+                </Label>
+                <Label Grid.Column="1" Text="Ready for Release" TextColor="#062677" FontSize="20" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+            </Grid>
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="3">
+                <Label Text="Reference No.:" TextColor="#333" FontSize="11" />
+                <Label Text="{Binding ReferenceNumber}" TextColor="#111" FontSize="11" FontAttributes="Bold" />
+            </HorizontalStackLayout>
+
+            <Border Padding="16,14" BackgroundColor="#DCEFE1" StrokeThickness="0">
+                <Border.StrokeShape><RoundRectangle CornerRadius="6" /></Border.StrokeShape>
+                <Grid ColumnDefinitions="86,*" ColumnSpacing="14">
+                    <Border WidthRequest="76" HeightRequest="76" BackgroundColor="#19963A" Stroke="#57B970" StrokeThickness="3">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="38" /></Border.StrokeShape>
+                        <Label Text="✓" TextColor="White" FontSize="50" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="6">
+                        <Label Text="READY FOR RELEASE!" TextColor="#149238" FontSize="20" FontAttributes="Bold" />
+                        <Label Text="Your vehicle is ready to be released from&#10;the impound facility." TextColor="#73917A" FontSize="8" LineHeight="1.15" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <Border Padding="16,14" BackgroundColor="White" StrokeThickness="0">
+                <Border.StrokeShape><RoundRectangle CornerRadius="5" /></Border.StrokeShape>
+                <Grid ColumnDefinitions="58,*,78" ColumnSpacing="10">
+                    <Border WidthRequest="48" HeightRequest="48" BackgroundColor="#CDDAFF" StrokeThickness="0">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="24" /></Border.StrokeShape>
+                        <Label Text="⌖" TextColor="#062677" FontSize="28" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="3">
+                        <Label Text="IMPOUND FACILITY" TextColor="#0B45ED" FontSize="8" FontAttributes="Bold" />
+                        <Label Text="{Binding FacilityName}" TextColor="#062677" FontSize="11" FontAttributes="Bold" />
+                        <Label Text="{Binding FacilityAddress}" TextColor="#657084" FontSize="8" LineBreakMode="WordWrap" />
+                    </VerticalStackLayout>
+                    <Border Grid.Column="2" HeightRequest="28" Stroke="#0B45ED" StrokeThickness="1" BackgroundColor="White" VerticalOptions="Center">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="4" /></Border.StrokeShape>
+                        <Label Text="VIEW ON MAP" TextColor="#0B45ED" FontSize="7" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding ViewMapCommand}" /></Border.GestureRecognizers>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <Border Padding="16,14" BackgroundColor="White" StrokeThickness="0">
+                <Border.StrokeShape><RoundRectangle CornerRadius="5" /></Border.StrokeShape>
+                <Grid ColumnDefinitions="58,*" ColumnSpacing="10">
+                    <Border WidthRequest="48" HeightRequest="48" BackgroundColor="#CDDAFF" StrokeThickness="0">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="24" /></Border.StrokeShape>
+                        <Label Text="◷" TextColor="#062677" FontSize="28" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="3">
+                        <Label Text="OPERATING HOURS" TextColor="#0B45ED" FontSize="8" FontAttributes="Bold" />
+                        <Label Text="{Binding OperatingDays}" TextColor="#333" FontSize="9" />
+                        <Label Text="{Binding OperatingHours}" TextColor="#111" FontSize="12" FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <Border Padding="16,14" BackgroundColor="White" StrokeThickness="0">
+                <Border.StrokeShape><RoundRectangle CornerRadius="5" /></Border.StrokeShape>
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="RELEASE REQUIREMENTS" TextColor="#0B45ED" FontSize="9" FontAttributes="Bold" />
+                    <Label Text="Please prepare and present the following:" TextColor="#888" FontSize="7" />
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Requirements}" Spacing="10">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="models:ReleaseRequirement">
+                                <Grid ColumnDefinitions="30,*" ColumnSpacing="8">
+                                    <Border WidthRequest="22" HeightRequest="22" BackgroundColor="#149B39" StrokeThickness="0" VerticalOptions="Start">
+                                        <Border.StrokeShape><RoundRectangle CornerRadius="11" /></Border.StrokeShape>
+                                        <Label Text="✓" TextColor="White" FontSize="12" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                                    </Border>
+                                    <VerticalStackLayout Grid.Column="1" Spacing="1">
+                                        <Label Text="{Binding Title}" TextColor="#222" FontSize="9" FontAttributes="Bold" />
+                                        <Label Text="{Binding Description}" TextColor="#888" FontSize="7" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

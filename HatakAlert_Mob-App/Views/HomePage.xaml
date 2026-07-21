@@ -10,8 +10,8 @@
 
     <ScrollView>
         <VerticalStackLayout Spacing="0">
-            <Border HeightRequest="154"
-                    Padding="26,12,26,22"
+            <Border HeightRequest="116"
+                    Padding="26,12,26,18"
                     StrokeThickness="0">
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="0,0,12,12" />
@@ -24,7 +24,7 @@
                     </LinearGradientBrush>
                 </Border.Background>
 
-                <Grid RowDefinitions="24,52,38">
+                <Grid RowDefinitions="24,*">
                     <HorizontalStackLayout Grid.Row="0"
                                            HorizontalOptions="Center"
                                            Spacing="3">
@@ -66,33 +66,12 @@
                                                 TintColor="White"
                                                 HorizontalOptions="Center"
                                                 VerticalOptions="Center" />
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding NotificationsCommand}" />
+                            </Border.GestureRecognizers>
                         </Border>
                     </Grid>
 
-                    <Border Grid.Row="2"
-                            HeightRequest="34"
-                            Padding="10,0"
-                            BackgroundColor="#30FFFFFF"
-                            StrokeThickness="0">
-                        <Border.StrokeShape>
-                            <RoundRectangle CornerRadius="8" />
-                        </Border.StrokeShape>
-                        <Grid ColumnDefinitions="22,*">
-                            <local:HomeIconView Icon="Search"
-                                                WidthRequest="15"
-                                                HeightRequest="15"
-                                                TintColor="White"
-                                                VerticalOptions="Center" />
-                            <Entry Grid.Column="1"
-                                   Text="{Binding SearchText}"
-                                   Placeholder="Search plate number"
-                                   PlaceholderColor="#C8D1FF"
-                                   TextColor="White"
-                                   FontSize="12"
-                                   MinimumHeightRequest="0"
-                                   VerticalOptions="Center" />
-                        </Grid>
-                    </Border>
                 </Grid>
             </Border>
 

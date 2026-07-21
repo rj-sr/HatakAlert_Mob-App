@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:HatakAlert_Mob_App.Models"
+             xmlns:viewModels="clr-namespace:HatakAlert_Mob_App.ViewModels"
+             x:Class="HatakAlert_Mob_App.Views.TowSummaryPage"
+             x:DataType="viewModels:TowSummaryViewModel"
+             Title="Tow Summary"
+             BackgroundColor="White">
+
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Padding="16,14,16,20" Spacing="14">
+                <Grid HeightRequest="32" ColumnDefinitions="28,*">
+                    <Label Text="‹" TextColor="#FF1825" FontSize="27" VerticalTextAlignment="Center">
+                        <Label.GestureRecognizers><TapGestureRecognizer Command="{Binding BackCommand}" /></Label.GestureRecognizers>
+                    </Label>
+                    <Label Grid.Column="1" Text="Tow Summary" TextColor="#111318" FontSize="15" FontAttributes="Bold" VerticalTextAlignment="Center" />
+                </Grid>
+
+                <Border Padding="18,16"
+                        StrokeThickness="0">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Color="#073CFA" Offset="0" />
+                            <GradientStop Color="#7A2498" Offset="0.48" />
+                            <GradientStop Color="#FF101B" Offset="1" />
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <Grid RowDefinitions="64,48" RowSpacing="10">
+                        <Grid ColumnDefinitions="*,110">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Plate Number" TextColor="#D9DFFF" FontSize="11" />
+                                <Label Text="{Binding PlateNumber}" TextColor="White" FontSize="22" FontAttributes="Bold" />
+                                <Label Text="{Binding VehicleDescription}" Margin="0,11,0,0" TextColor="#E5E8FF" FontSize="10" />
+                            </VerticalStackLayout>
+                            <Border Grid.Column="1" HeightRequest="22" Padding="8,0" BackgroundColor="#FFF2B9" StrokeThickness="0" VerticalOptions="Start">
+                                <Border.StrokeShape><RoundRectangle CornerRadius="11" /></Border.StrokeShape>
+                                <Label Text="{Binding PaymentStatus}" TextColor="#E4AB00" FontSize="8" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                            </Border>
+                        </Grid>
+                        <Border Grid.Row="1" Padding="12,5" BackgroundColor="#F7C900" StrokeThickness="0">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                            <VerticalStackLayout Spacing="0">
+                                <Label Text="Amount to pay:" TextColor="#171100" FontSize="9" FontAttributes="Bold" />
+                                <Label Text="{Binding AmountDue}" TextColor="#050505" FontSize="20" FontAttributes="Bold" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <Border Stroke="#DDE1E8" StrokeThickness="1" BackgroundColor="White" Padding="12,6">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="9" /></Border.StrokeShape>
+                    <Grid RowDefinitions="34,34,44,44,34">
+                        <Grid ColumnDefinitions="4*,5*"><Label Text="Violation" TextColor="#697487" FontSize="9" VerticalTextAlignment="Center" /><Label Grid.Column="1" Text="{Binding Violation}" TextColor="#111318" FontSize="9" VerticalTextAlignment="Center" /></Grid>
+                        <Grid Grid.Row="1" ColumnDefinitions="4*,5*"><BoxView Grid.ColumnSpan="2" HeightRequest="1" BackgroundColor="#E8E9EC" VerticalOptions="Start" /><Label Text="Towed on" TextColor="#697487" FontSize="9" VerticalTextAlignment="Center" /><Label Grid.Column="1" Text="{Binding TowedOn}" TextColor="#111318" FontSize="9" VerticalTextAlignment="Center" /></Grid>
+                        <Grid Grid.Row="2" ColumnDefinitions="4*,5*"><BoxView Grid.ColumnSpan="2" HeightRequest="1" BackgroundColor="#E8E9EC" VerticalOptions="Start" /><Label Text="Tow Location" TextColor="#697487" FontSize="9" VerticalTextAlignment="Center" /><Label Grid.Column="1" Text="{Binding TowLocation}" TextColor="#111318" FontSize="9" VerticalTextAlignment="Center" /></Grid>
+                        <Grid Grid.Row="3" ColumnDefinitions="4*,5*"><BoxView Grid.ColumnSpan="2" HeightRequest="1" BackgroundColor="#E8E9EC" VerticalOptions="Start" /><Label Text="Impound Facility" TextColor="#697487" FontSize="9" VerticalTextAlignment="Center" /><Label Grid.Column="1" Text="{Binding ImpoundFacility}" TextColor="#111318" FontSize="9" VerticalTextAlignment="Center" /></Grid>
+                        <Grid Grid.Row="4" ColumnDefinitions="4*,5*"><BoxView Grid.ColumnSpan="2" HeightRequest="1" BackgroundColor="#E8E9EC" VerticalOptions="Start" /><Label Text="Reference No." TextColor="#697487" FontSize="9" VerticalTextAlignment="Center" /><Label Grid.Column="1" Text="{Binding ReferenceNumber}" TextColor="#111318" FontSize="9" VerticalTextAlignment="Center" /></Grid>
+                    </Grid>
+                </Border>
+
+                <Label Text="Recovery Checklist" TextColor="#536078" FontSize="11" FontAttributes="Bold" />
+
+                <Border Stroke="#DDE1E8" StrokeThickness="1" BackgroundColor="White" Padding="12,10">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="9" /></Border.StrokeShape>
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding RecoveryChecklist}" Spacing="12">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="models:RecoveryChecklistItem">
+                                <Grid ColumnDefinitions="26,*" ColumnSpacing="8">
+                                    <Border WidthRequest="20" HeightRequest="20" Stroke="{Binding AccentColor}" StrokeThickness="2" BackgroundColor="Transparent" VerticalOptions="Start">
+                                        <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
+                                        <Label Text="{Binding IconText}" TextColor="{Binding AccentColor}" FontSize="11" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                                    </Border>
+                                    <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                        <Label Text="{Binding Question}" TextColor="#737D8E" FontSize="8" />
+                                        <Label Text="{Binding Answer}" TextColor="#17191D" FontSize="9" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border HeightRequest="44" Margin="38,0" BackgroundColor="#0B45ED" StrokeThickness="0">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="7" /></Border.StrokeShape>
+                    <Label Text="View full details" TextColor="White" FontSize="12" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                    <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding ViewFullDetailsCommand}" /></Border.GestureRecognizers>
+                </Border>
+
+                <Grid Margin="38,-6,38,0" ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <Border HeightRequest="40" BackgroundColor="#F3C600" StrokeThickness="0">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="7" /></Border.StrokeShape>
+                        <Label Text="View Map" TextColor="#111000" FontSize="10" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding ViewMapCommand}" /></Border.GestureRecognizers>
+                    </Border>
+                    <Border Grid.Column="1" HeightRequest="40" BackgroundColor="#FF151B" StrokeThickness="0">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="7" /></Border.StrokeShape>
+                        <Label Text="Pay Now" TextColor="White" FontSize="10" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding PayNowCommand}" /></Border.GestureRecognizers>
+                    </Border>
+                </Grid>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <ActivityIndicator IsVisible="{Binding IsLoading}" IsRunning="{Binding IsLoading}" Color="#0B45ED" HorizontalOptions="Center" VerticalOptions="Center" />
+    </Grid>
+</ContentPage>

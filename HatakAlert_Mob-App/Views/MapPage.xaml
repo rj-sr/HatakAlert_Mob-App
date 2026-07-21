@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:HatakAlert_Mob_App"
+             xmlns:viewModels="clr-namespace:HatakAlert_Mob_App.ViewModels"
+             x:Class="HatakAlert_Mob_App.Views.MapPage"
+             x:DataType="viewModels:MapViewModel"
+             Title="Map"
+             BackgroundColor="#E8E3D8">
+
+    <Grid>
+        <WebView Source="{Binding MapUrl}" />
+
+        <Border Margin="16"
+                WidthRequest="32"
+                HeightRequest="32"
+                HorizontalOptions="Start"
+                VerticalOptions="Start"
+                BackgroundColor="#F4F8FF"
+                StrokeThickness="0">
+            <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+            <Label Text="‹" TextColor="#FF4350" FontSize="26" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+            <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding BackCommand}" /></Border.GestureRecognizers>
+        </Border>
+
+        <Border Margin="28,0,28,30"
+                Padding="16,12"
+                BackgroundColor="White"
+                Stroke="#E0E2E7"
+                StrokeThickness="1"
+                VerticalOptions="End">
+            <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+            <Grid ColumnDefinitions="24,*" ColumnSpacing="8">
+                <local:HomeIconView Icon="Location" TintColor="#FF1A2A" WidthRequest="18" HeightRequest="18" VerticalOptions="Start" />
+                <VerticalStackLayout Grid.Column="1" Spacing="4">
+                    <Label Text="{Binding Name}" TextColor="#0C0E12" FontSize="13" FontAttributes="Bold" />
+                    <Label Text="{Binding Hours}" TextColor="#59657A" FontSize="9" />
+                    <Label Text="{Binding Address}" Margin="0,8,0,0" TextColor="#59657A" FontSize="8" />
+                    <Label Text="{Binding PhoneNumber}" TextColor="#59657A" FontSize="8" />
+                </VerticalStackLayout>
+            </Grid>
+        </Border>
+    </Grid>
+</ContentPage>

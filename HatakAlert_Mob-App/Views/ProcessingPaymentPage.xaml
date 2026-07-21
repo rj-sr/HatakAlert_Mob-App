@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:HatakAlert_Mob_App.ViewModels"
+             x:Class="HatakAlert_Mob_App.Views.ProcessingPaymentPage"
+             x:DataType="viewModels:ProcessingPaymentViewModel"
+             BackgroundColor="White">
+
+    <Grid>
+        <VerticalStackLayout HorizontalOptions="Center"
+                             VerticalOptions="Center"
+                             Spacing="18">
+            <ActivityIndicator IsVisible="{Binding IsProcessing}"
+                               IsRunning="{Binding IsProcessing}"
+                               Color="#0B45ED"
+                               WidthRequest="54"
+                               HeightRequest="54"
+                               Scale="1.8"
+                               HorizontalOptions="Center" />
+            <VerticalStackLayout Margin="0,10,0,0" Spacing="8">
+                <Label Text="Processing Payment"
+                       TextColor="#111318"
+                       FontSize="21"
+                       FontAttributes="Bold"
+                       HorizontalTextAlignment="Center" />
+                <Label Text="Connecting to eGovpay..."
+                       TextColor="#697487"
+                       FontSize="10"
+                       HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

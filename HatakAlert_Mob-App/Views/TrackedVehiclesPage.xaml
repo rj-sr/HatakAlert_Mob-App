@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:HatakAlert_Mob_App"
+             xmlns:models="clr-namespace:HatakAlert_Mob_App.Models"
+             xmlns:viewModels="clr-namespace:HatakAlert_Mob_App.ViewModels"
+             x:Class="HatakAlert_Mob_App.Views.TrackedVehiclesPage"
+             x:Name="TrackingListPage"
+             x:DataType="viewModels:TrackedVehiclesViewModel"
+             BackgroundColor="#FAFAFA">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="0">
+            <Border HeightRequest="132"
+                    Padding="24,13,24,18"
+                    StrokeThickness="0">
+                <Border.StrokeShape><RoundRectangle CornerRadius="0,0,10,10" /></Border.StrokeShape>
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="#073CFA" Offset="0" />
+                        <GradientStop Color="#7A2498" Offset="0.48" />
+                        <GradientStop Color="#FF101B" Offset="1" />
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Grid RowDefinitions="27,*">
+                    <HorizontalStackLayout HorizontalOptions="Center" Spacing="3">
+                        <local:HomeIconView Icon="Logo" WidthRequest="18" HeightRequest="18" TintColor="White" />
+                        <Label Text="HatakAlert" TextColor="White" FontSize="13" FontAttributes="Bold" VerticalTextAlignment="Center" />
+                    </HorizontalStackLayout>
+                    <Grid Grid.Row="1" ColumnDefinitions="*,38">
+                        <VerticalStackLayout VerticalOptions="Center" Spacing="1">
+                            <Label Text="Welcome," TextColor="White" FontSize="11" />
+                            <Label Text="Juan Dela Cruz" TextColor="White" FontSize="19" FontAttributes="Bold" />
+                        </VerticalStackLayout>
+                        <Border Grid.Column="1" WidthRequest="29" HeightRequest="29" BackgroundColor="#55FFFFFF" StrokeThickness="0" HorizontalOptions="End" VerticalOptions="Center">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="9" /></Border.StrokeShape>
+                            <local:HomeIconView Icon="Bell" WidthRequest="15" HeightRequest="15" TintColor="White" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <VerticalStackLayout Padding="20,18,20,24"
+                                 Spacing="14"
+                                 BindableLayout.ItemsSource="{Binding Vehicles}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:TrackedVehicle">
+                        <Border Padding="12,10"
+                                HeightRequest="100"
+                                BackgroundColor="White"
+                                Stroke="#D6D9DE"
+                                StrokeThickness="1">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="3" /></Border.StrokeShape>
+                            <Grid RowDefinitions="24,18,16,16" ColumnDefinitions="*,Auto,15">
+                                <Label Text="{Binding PlateNumber}"
+                                       TextColor="#14171D"
+                                       FontSize="17"
+                                       FontAttributes="Bold"
+                                       VerticalTextAlignment="Center" />
+                                <Border Grid.Column="1"
+                                        Padding="8,2"
+                                        BackgroundColor="{Binding StatusBackground}"
+                                        StrokeThickness="0"
+                                        VerticalOptions="Center">
+                                    <Border.StrokeShape><RoundRectangle CornerRadius="3" /></Border.StrokeShape>
+                                    <Label Text="{Binding Status}"
+                                           TextColor="{Binding StatusTextColor}"
+                                           FontSize="7"
+                                           FontAttributes="Bold" />
+                                </Border>
+                                <Label Grid.Column="2" Text="&#x203A;" TextColor="#3A3D43" FontSize="19" VerticalTextAlignment="Center" />
+
+                                <Label Grid.Row="1" Grid.ColumnSpan="3"
+                                       Text="{Binding VehicleDescription}"
+                                       TextColor="#181A1E"
+                                       FontSize="8"
+                                       FontAttributes="Bold" />
+                                <HorizontalStackLayout Grid.Row="2" Grid.ColumnSpan="3" Spacing="5">
+                                    <Label Text="&#x25C9;" TextColor="#22252A" FontSize="8" />
+                                    <Label Text="{Binding ImpoundFacility}" TextColor="#30343A" FontSize="7" />
+                                </HorizontalStackLayout>
+                                <Grid Grid.Row="3" Grid.ColumnSpan="3" ColumnDefinitions="*,*">
+                                    <HorizontalStackLayout Spacing="5">
+                                        <Label Text="&#x25A3;" TextColor="#22252A" FontSize="8" />
+                                        <Label Text="{Binding TowedOn}" TextColor="#30343A" FontSize="6" />
+                                    </HorizontalStackLayout>
+                                    <HorizontalStackLayout Grid.Column="1" Spacing="5">
+                                        <Label Text="&#x25A7;" TextColor="#22252A" FontSize="8" />
+                                        <Label Text="{Binding ReferenceNumber}" TextColor="#30343A" FontSize="6" />
+                                    </HorizontalStackLayout>
+                                </Grid>
+                            </Grid>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Source={x:Reference TrackingListPage}, Path=BindingContext.OpenVehicleCommand}"
+                                                      CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

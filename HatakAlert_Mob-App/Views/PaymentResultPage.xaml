@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:HatakAlert_Mob_App.ViewModels"
+             x:Class="HatakAlert_Mob_App.Views.PaymentResultPage"
+             x:DataType="viewModels:PaymentResultViewModel"
+             BackgroundColor="White">
+
+    <Grid Padding="30">
+        <VerticalStackLayout IsVisible="{Binding IsSuccess}"
+                             VerticalOptions="Center"
+                             Spacing="14">
+            <Border WidthRequest="78"
+                    HeightRequest="78"
+                    BackgroundColor="#529B5F"
+                    StrokeThickness="0"
+                    HorizontalOptions="Center">
+                <Border.StrokeShape><RoundRectangle CornerRadius="39" /></Border.StrokeShape>
+                <Label Text="✓" TextColor="White" FontSize="52" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+            </Border>
+            <Label Text="Payment Confirmed" TextColor="#657084" FontSize="10" HorizontalTextAlignment="Center" />
+            <Label Text="{Binding Amount}" TextColor="#080A0D" FontSize="23" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+            <Label Text="{Binding ProcessedOn}" TextColor="#657084" FontSize="9" HorizontalTextAlignment="Center" />
+
+            <Border Margin="0,8,0,10" Stroke="#D6DAE1" StrokeThickness="1" BackgroundColor="White">
+                <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                <Grid RowDefinitions="36,36,36" Padding="14,0">
+                    <Grid ColumnDefinitions="*,Auto"><Label Text="Reference" TextColor="#657084" FontSize="9" VerticalTextAlignment="Center" /><Label Grid.Column="1" Text="{Binding ReferenceNumber}" TextColor="#111318" FontSize="9" FontAttributes="Bold" VerticalTextAlignment="Center" /></Grid>
+                    <Grid Grid.Row="1" ColumnDefinitions="*,Auto"><BoxView Grid.ColumnSpan="2" HeightRequest="1" BackgroundColor="#E6E7EA" VerticalOptions="Start" /><Label Text="Plate" TextColor="#657084" FontSize="9" VerticalTextAlignment="Center" /><Label Grid.Column="1" Text="{Binding PlateNumber}" TextColor="#111318" FontSize="9" FontAttributes="Bold" VerticalTextAlignment="Center" /></Grid>
+                    <Grid Grid.Row="2" ColumnDefinitions="*,Auto"><BoxView Grid.ColumnSpan="2" HeightRequest="1" BackgroundColor="#E6E7EA" VerticalOptions="Start" /><Label Text="Status" TextColor="#657084" FontSize="9" VerticalTextAlignment="Center" /><Label Grid.Column="1" Text="PAID" TextColor="#111318" FontSize="9" FontAttributes="Bold" VerticalTextAlignment="Center" /></Grid>
+                </Grid>
+            </Border>
+
+            <Border Margin="38,0" HeightRequest="46" BackgroundColor="#0B45ED" StrokeThickness="0">
+                <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                <Label Text="Track Vehicle Status" TextColor="White" FontSize="13" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding TrackStatusCommand}" /></Border.GestureRecognizers>
+            </Border>
+            <Label Text="Back to Home" TextColor="#A0A4AD" FontSize="11" HorizontalTextAlignment="Center">
+                <Label.GestureRecognizers><TapGestureRecognizer Command="{Binding BackHomeCommand}" /></Label.GestureRecognizers>
+            </Label>
+        </VerticalStackLayout>
+
+        <VerticalStackLayout IsVisible="{Binding IsFailed}"
+                             VerticalOptions="Center"
+                             Spacing="12">
+            <Border WidthRequest="72" HeightRequest="72" BackgroundColor="#FF151B" StrokeThickness="0" HorizontalOptions="Center">
+                <Border.StrokeShape><RoundRectangle CornerRadius="36" /></Border.StrokeShape>
+                <Label Text="×" TextColor="White" FontSize="65" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+            </Border>
+            <Label Text="Payment Failed" TextColor="#080A0D" FontSize="22" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+            <Label Text="Sorry, we couldn’t process your payment. Please try again&#10;later or use another payment method."
+                   TextColor="#657084"
+                   FontSize="9"
+                   LineHeight="1.2"
+                   HorizontalTextAlignment="Center" />
+            <Border Margin="38,10,38,0" HeightRequest="46" BackgroundColor="#0B45ED" StrokeThickness="0">
+                <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                <Label Text="Try Again" TextColor="White" FontSize="13" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding TryAgainCommand}" /></Border.GestureRecognizers>
+            </Border>
+            <Label Text="Back to Home" TextColor="#A0A4AD" FontSize="11" HorizontalTextAlignment="Center">
+                <Label.GestureRecognizers><TapGestureRecognizer Command="{Binding BackHomeCommand}" /></Label.GestureRecognizers>
+            </Label>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>
