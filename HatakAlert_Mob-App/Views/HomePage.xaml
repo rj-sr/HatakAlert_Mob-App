@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:HatakAlert_Mob_App"
+             xmlns:viewModels="clr-namespace:HatakAlert_Mob_App.ViewModels"
+             x:Class="HatakAlert_Mob_App.Views.HomePage"
+             x:DataType="viewModels:HomeViewModel"
+             Title="Home"
+             BackgroundColor="#FAFAFA">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="0">
+            <Border HeightRequest="154"
+                    Padding="26,12,26,22"
+                    StrokeThickness="0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="0,0,12,12" />
+                </Border.StrokeShape>
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="#073CFA" Offset="0" />
+                        <GradientStop Color="#7A2498" Offset="0.48" />
+                        <GradientStop Color="#FF101B" Offset="1" />
+                    </LinearGradientBrush>
+                </Border.Background>
+
+                <Grid RowDefinitions="24,52,38">
+                    <HorizontalStackLayout Grid.Row="0"
+                                           HorizontalOptions="Center"
+                                           Spacing="3">
+                        <local:HomeIconView Icon="Logo"
+                                            WidthRequest="19"
+                                            HeightRequest="19"
+                                            TintColor="White" />
+                        <Label Text="HatakAlert"
+                               TextColor="White"
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               VerticalTextAlignment="Center" />
+                    </HorizontalStackLayout>
+
+                    <Grid Grid.Row="1" ColumnDefinitions="*,38">
+                        <VerticalStackLayout Spacing="2"
+                                             VerticalOptions="Center">
+                            <Label Text="Welcome,"
+                                   TextColor="White"
+                                   FontSize="13" />
+                            <Label Text="{Binding UserName}"
+                                   TextColor="White"
+                                   FontSize="21"
+                                   FontAttributes="Bold" />
+                        </VerticalStackLayout>
+                        <Border Grid.Column="1"
+                                WidthRequest="30"
+                                HeightRequest="30"
+                                BackgroundColor="#55FFFFFF"
+                                StrokeThickness="0"
+                                HorizontalOptions="End"
+                                VerticalOptions="Center">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="9" />
+                            </Border.StrokeShape>
+                            <local:HomeIconView Icon="Bell"
+                                                WidthRequest="16"
+                                                HeightRequest="16"
+                                                TintColor="White"
+                                                HorizontalOptions="Center"
+                                                VerticalOptions="Center" />
+                        </Border>
+                    </Grid>
+
+                    <Border Grid.Row="2"
+                            HeightRequest="34"
+                            Padding="10,0"
+                            BackgroundColor="#30FFFFFF"
+                            StrokeThickness="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="8" />
+                        </Border.StrokeShape>
+                        <Grid ColumnDefinitions="22,*">
+                            <local:HomeIconView Icon="Search"
+                                                WidthRequest="15"
+                                                HeightRequest="15"
+                                                TintColor="White"
+                                                VerticalOptions="Center" />
+                            <Entry Grid.Column="1"
+                                   Text="{Binding SearchText}"
+                                   Placeholder="Search plate number"
+                                   PlaceholderColor="#C8D1FF"
+                                   TextColor="White"
+                                   FontSize="12"
+                                   MinimumHeightRequest="0"
+                                   VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <VerticalStackLayout Padding="22,18,22,20" Spacing="15">
+                <Border HeightRequest="128"
+                        StrokeThickness="0"
+                        Padding="20,12">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="10" />
+                    </Border.StrokeShape>
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Color="#CBD8FF" Offset="0" />
+                            <GradientStop Color="#FFD9DD" Offset="1" />
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <VerticalStackLayout HorizontalOptions="Center" Spacing="5">
+                        <Label Text="Can't find your vehicle?"
+                               TextColor="#555563"
+                               FontSize="12"
+                               HorizontalTextAlignment="Center" />
+                        <Label Text="Ask Hatak AI"
+                               TextColor="#080808"
+                               FontSize="21"
+                               FontAttributes="Bold"
+                               HorizontalTextAlignment="Center" />
+                        <Button Text="“I can’t find my vehicle.”"
+                                Command="{Binding AskAiCommand}"
+                                Margin="0,3,0,0"
+                                HeightRequest="38"
+                                Padding="22,0"
+                                BackgroundColor="#F6CA45"
+                                TextColor="#090909"
+                                FontSize="11"
+                                FontAttributes="Bold"
+                                CornerRadius="9" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Label Text="Quick Actions"
+                       TextColor="#526077"
+                       FontFamily="OpenSansSemibold"
+                       FontSize="12" />
+
+                <Grid ColumnDefinitions="*,*"
+                      RowDefinitions="58,58"
+                      ColumnSpacing="10"
+                      RowSpacing="10">
+                    <Border Grid.Row="0" Grid.Column="0"
+                            Stroke="#225BFF" StrokeThickness="1.2">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
+                        <Grid ColumnDefinitions="56,*">
+                            <Border BackgroundColor="#CCDAFF" StrokeThickness="0">
+                                <Border.StrokeShape><RoundRectangle CornerRadius="9,0,0,9" /></Border.StrokeShape>
+                                <local:HomeIconView Icon="Car" TintColor="#225BFF" WidthRequest="25" HeightRequest="25" HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Border>
+                            <Label Grid.Column="1" Text="Search Plate" TextColor="#536078" FontSize="11" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                        </Grid>
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding SearchPlateCommand}" /></Border.GestureRecognizers>
+                    </Border>
+
+                    <Border Grid.Row="0" Grid.Column="1"
+                            Stroke="#FF3542" StrokeThickness="1.2">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
+                        <Grid ColumnDefinitions="56,*">
+                            <Border BackgroundColor="#FFD9DC" StrokeThickness="0">
+                                <Border.StrokeShape><RoundRectangle CornerRadius="9,0,0,9" /></Border.StrokeShape>
+                                <local:HomeIconView Icon="Clipboard" TintColor="#FF3542" WidthRequest="24" HeightRequest="24" HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Border>
+                            <Label Grid.Column="1" Text="My Vehicles" TextColor="#536078" FontSize="11" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                        </Grid>
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding MyVehiclesCommand}" /></Border.GestureRecognizers>
+                    </Border>
+
+                    <Border Grid.Row="1" Grid.Column="0"
+                            Stroke="#225BFF" StrokeThickness="1.2">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
+                        <Grid ColumnDefinitions="56,*">
+                            <Border BackgroundColor="#CCDAFF" StrokeThickness="0">
+                                <Border.StrokeShape><RoundRectangle CornerRadius="9,0,0,9" /></Border.StrokeShape>
+                                <local:HomeIconView Icon="Clock" TintColor="#225BFF" WidthRequest="24" HeightRequest="24" HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Border>
+                            <Label Grid.Column="1" Text="Track Status" TextColor="#536078" FontSize="11" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                        </Grid>
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding TrackStatusCommand}" /></Border.GestureRecognizers>
+                    </Border>
+
+                    <Border Grid.Row="1" Grid.Column="1"
+                            Stroke="#FF3542" StrokeThickness="1.2">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
+                        <Grid ColumnDefinitions="56,*">
+                            <Border BackgroundColor="#FFD9DC" StrokeThickness="0">
+                                <Border.StrokeShape><RoundRectangle CornerRadius="9,0,0,9" /></Border.StrokeShape>
+                                <local:HomeIconView Icon="Bell" TintColor="#FF3542" WidthRequest="24" HeightRequest="24" HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Border>
+                            <Label Grid.Column="1" Text="Notifications" TextColor="#536078" FontSize="11" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                        </Grid>
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding NotificationsCommand}" /></Border.GestureRecognizers>
+                    </Border>
+                </Grid>
+
+                <Label Text="Recent Activities"
+                       Margin="0,8,0,0"
+                       TextColor="#526077"
+                       FontFamily="OpenSansSemibold"
+                       FontSize="12" />
+
+                <Border Stroke="#E1E4EA"
+                        StrokeThickness="1"
+                        BackgroundColor="White">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
+                    <Grid RowDefinitions="82,34">
+                        <Grid Padding="20,10" ColumnDefinitions="*,124">
+                            <VerticalStackLayout Spacing="1">
+                                <Label Text="{Binding PlateNumber}" TextColor="#111318" FontSize="14" FontAttributes="Bold" />
+                                <Label Text="{Binding VehicleDescription}" TextColor="#667085" FontSize="9" />
+                                <HorizontalStackLayout Margin="0,14,0,0" Spacing="5">
+                                    <local:HomeIconView Icon="Location" TintColor="#FF2737" WidthRequest="14" HeightRequest="14" />
+                                    <Label TextColor="#667085" FontSize="9" VerticalTextAlignment="Center">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="{Binding ActivityLocation}" />
+                                                <Span Text=", " />
+                                                <Span Text="{Binding ActivityDate}" />
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+                            <Border Grid.Column="1" HeightRequest="20" Padding="8,0" BackgroundColor="#FFF1B8" StrokeThickness="0" VerticalOptions="Start">
+                                <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
+                                <Label Text="{Binding ActivityStatus}" TextColor="#E5AD00" FontSize="8" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                            </Border>
+                        </Grid>
+                        <Grid Grid.Row="1" Padding="20,0,12,0" ColumnDefinitions="*,20">
+                            <BoxView HeightRequest="1" BackgroundColor="#E6E7EA" VerticalOptions="Start" Grid.ColumnSpan="2" />
+                            <Label Text="View Details" TextColor="#0B45ED" FontSize="12" VerticalTextAlignment="Center" />
+                            <local:HomeIconView Grid.Column="1" Icon="Chevron" TintColor="#0B45ED" WidthRequest="14" HeightRequest="14" VerticalOptions="Center" />
+                            <Grid.GestureRecognizers><TapGestureRecognizer Command="{Binding ViewDetailsCommand}" /></Grid.GestureRecognizers>
+                        </Grid>
+                    </Grid>
+                </Border>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

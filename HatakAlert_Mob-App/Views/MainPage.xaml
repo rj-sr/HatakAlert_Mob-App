@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:local="clr-namespace:HatakAlert_Mob_App"
              xmlns:viewModels="clr-namespace:HatakAlert_Mob_App.ViewModels"
-             x:Class="HatakAlert_Mob_App.MainPage"
+             x:Class="HatakAlert_Mob_App.Views.MainPage"
              x:DataType="viewModels:VerificationViewModel"
              Title="Verification"
              BackgroundColor="#0B45ED">

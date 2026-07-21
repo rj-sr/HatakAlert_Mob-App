@@ -8,12 +8,16 @@ namespace HatakAlert_Mob_App.ViewModels;
 public sealed class VerificationViewModel : INotifyPropertyChanged
 {
     private readonly IVerificationService _verificationService;
+    private readonly INavigationService _navigationService;
     private VerificationState _state = VerificationState.Ready;
     private bool _isBusy;
 
-    public VerificationViewModel(IVerificationService verificationService)
+    public VerificationViewModel(
+        IVerificationService verificationService,
+        INavigationService navigationService)
     {
         _verificationService = verificationService;
+        _navigationService = navigationService;
         ActionCommand = new Command(async () => await ExecuteActionAsync(), () => !IsBusy);
     }
 
@@ -69,9 +73,14 @@ public sealed class VerificationViewModel : INotifyPropertyChanged
 
     private async Task ExecuteActionAsync()
     {
-        if (_state is VerificationState.Success or VerificationState.Pending)
+        if (_state == VerificationState.Success)
         {
-            // TODO: Navigate through an injected navigation service.
+            await _navigationService.GoToHomeAsync();
+            return;
+        }
+
+        if (_state == VerificationState.Pending)
+        {
             return;
         }
 
