@@ -4,6 +4,7 @@ using HatakAlert_Mob_App.Views;
 using Microsoft.Extensions.Logging;
 using HatakAlert_Mob_App.Helpers;
 using Maui.GoogleMaps.Hosting;
+using ZXing.Net.Maui.Controls;
 
 namespace HatakAlert_Mob_App;
 
@@ -14,6 +15,7 @@ public static class MauiProgram
         var builder = MauiApp.CreateBuilder();
         builder
             .UseMauiApp<App>()
+            .UseBarcodeReader()
             .ConfigureFonts(fonts =>
             {
                 fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
@@ -26,13 +28,16 @@ public static class MauiProgram
         builder.UseGoogleMaps(Variables.GOOGLE_MAPS_IOS_API_KEY);
 #endif
 
-        builder.Services.AddSingleton<IVerificationService, PlaceholderVerificationService>();
-        builder.Services.AddSingleton<IHomeService, PlaceholderHomeService>();
-        builder.Services.AddSingleton<IChatService, PlaceholderChatService>();
-        builder.Services.AddSingleton<IPlateSearchService, PlaceholderPlateSearchService>();
-        builder.Services.AddSingleton<INotificationService, PlaceholderNotificationService>();
-        builder.Services.AddSingleton<ITowRecordService, PlaceholderTowRecordService>();
-        builder.Services.AddSingleton<IPaymentService, PlaceholderPaymentService>();
+        builder.Services.AddSingleton<HttpClient>();
+        builder.Services.AddSingleton<HatakApiClient>();
+        builder.Services.AddSingleton<ICitizenAuthService, CitizenAuthService>();
+        builder.Services.AddSingleton<IVerificationService, ApiVerificationService>();
+        builder.Services.AddSingleton<IHomeService, ApiHomeService>();
+        builder.Services.AddSingleton<IChatService, ApiChatService>();
+        builder.Services.AddSingleton<IPlateSearchService, ApiPlateSearchService>();
+        builder.Services.AddSingleton<INotificationService, ApiNotificationService>();
+        builder.Services.AddSingleton<ITowRecordService, ApiTowRecordService>();
+        builder.Services.AddSingleton<IPaymentService, ApiPaymentService>();
         builder.Services.AddSingleton<INavigationService, NavigationService>();
         builder.Services.AddTransient<VerificationViewModel>();
         builder.Services.AddTransient<HomeViewModel>();
@@ -50,6 +55,7 @@ public static class MauiProgram
         builder.Services.AddTransient<PaymentResultViewModel>();
         builder.Services.AddTransient<VehicleStatusTrackingViewModel>();
         builder.Services.AddTransient<TrackedVehiclesViewModel>();
+        builder.Services.AddTransient<AuthViewModel>();
         builder.Services.AddTransient<MainPage>();
         builder.Services.AddTransient<HomePage>();
         builder.Services.AddTransient<ChatPage>();
@@ -66,6 +72,8 @@ public static class MauiProgram
         builder.Services.AddTransient<PaymentResultPage>();
         builder.Services.AddTransient<VehicleStatusTrackingPage>();
         builder.Services.AddTransient<TrackedVehiclesPage>();
+        builder.Services.AddTransient<AuthPage>();
+        builder.Services.AddTransient<QrScannerPage>();
 
 #if DEBUG
         builder.Logging.AddDebug();

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:HatakAlert_Mob_App.ViewModels"
+             x:Class="HatakAlert_Mob_App.Views.AuthPage"
+             x:DataType="viewModels:AuthViewModel"
+             BackgroundColor="#0B45ED">
+    <Grid RowDefinitions="180,*">
+        <VerticalStackLayout Padding="24,40,24,20" HorizontalOptions="Center" Spacing="8">
+            <Image Source="logo.png" WidthRequest="70" HeightRequest="65" />
+            <Label Text="HatakAlert" TextColor="White" FontSize="28" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+            <Label Text="Find. Recover. Move On." TextColor="#DDE6FF" FontSize="11" HorizontalTextAlignment="Center" />
+        </VerticalStackLayout>
+        <Border Grid.Row="1" Padding="26,24" BackgroundColor="White" StrokeThickness="0">
+            <Border.StrokeShape><RoundRectangle CornerRadius="22,22,0,0" /></Border.StrokeShape>
+            <ScrollView>
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="{Binding Heading}" TextColor="#071B58" FontSize="23" FontAttributes="Bold" />
+                    <Label Text="{Binding Subheading}" TextColor="#667085" FontSize="11" Margin="0,-5,0,8" />
+                    <Label Text="Email" TextColor="#344054" FontSize="10" FontAttributes="Bold" />
+                    <Border Padding="12,0" HeightRequest="46" Stroke="#D0D5DD" BackgroundColor="#FAFAFA"><Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape><Entry Text="{Binding Email}" Placeholder="you@example.com" Keyboard="Email" FontSize="12" /></Border>
+                    <Label Text="Password" TextColor="#344054" FontSize="10" FontAttributes="Bold" />
+                    <Border Padding="12,0" HeightRequest="46" Stroke="#D0D5DD" BackgroundColor="#FAFAFA"><Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape><Entry Text="{Binding Password}" Placeholder="Minimum 10 characters" IsPassword="True" FontSize="12" /></Border>
+
+                    <VerticalStackLayout IsVisible="{Binding IsRegister}" Spacing="10">
+                        <Label Text="Confirm Password" TextColor="#344054" FontSize="10" FontAttributes="Bold" />
+                        <Border Padding="12,0" HeightRequest="46" Stroke="#D0D5DD" BackgroundColor="#FAFAFA"><Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape><Entry Text="{Binding ConfirmPassword}" Placeholder="Re-enter password" IsPassword="True" FontSize="12" /></Border>
+                        <Label Text="Vehicle Plate Number" TextColor="#344054" FontSize="10" FontAttributes="Bold" />
+                        <Border Padding="12,0" HeightRequest="46" Stroke="#D0D5DD" BackgroundColor="#FAFAFA"><Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape><Entry Text="{Binding PlateNumber}" Placeholder="ABC 1234" CharacterSpacing="1" FontSize="12" /></Border>
+                        <Border HeightRequest="48" BackgroundColor="#EDF2FF" Stroke="#0B45ED">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                            <Grid ColumnDefinitions="34,*"><Label Text="▣" TextColor="#0B45ED" FontSize="18" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" /><Label Grid.Column="1" Text="Scan National ID QR" TextColor="#0B45ED" FontSize="12" FontAttributes="Bold" VerticalTextAlignment="Center" /></Grid>
+                            <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding ScanQrCommand}" /></Border.GestureRecognizers>
+                        </Border>
+                        <Label Text="{Binding QrStatus}" TextColor="#667085" FontSize="9" HorizontalTextAlignment="Center" />
+                        <Label Text="By registering, you consent to eVerify QR Check and matching the verified identity against the MockLTO registered owner." TextColor="#667085" FontSize="8" LineHeight="1.15" />
+                    </VerticalStackLayout>
+
+                    <Label Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}" TextColor="#E11D2E" FontSize="10" HorizontalTextAlignment="Center" />
+                    <Button Text="{Binding SubmitText}" Command="{Binding SubmitCommand}" HeightRequest="48" BackgroundColor="#0B45ED" TextColor="White" FontSize="13" FontAttributes="Bold" CornerRadius="8" Margin="0,4,0,0" />
+                    <Label Text="{Binding ToggleText}" TextColor="#0B45ED" FontSize="11" HorizontalTextAlignment="Center" Margin="0,4,0,0">
+                        <Label.GestureRecognizers><TapGestureRecognizer Command="{Binding ToggleModeCommand}" /></Label.GestureRecognizers>
+                    </Label>
+                </VerticalStackLayout>
+            </ScrollView>
+        </Border>
+    </Grid>
+</ContentPage>

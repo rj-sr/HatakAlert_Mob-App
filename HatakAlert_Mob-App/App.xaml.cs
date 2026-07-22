@@ -4,16 +4,16 @@ namespace HatakAlert_Mob_App;
 
 public partial class App : Application
 {
-    private readonly MainPage _mainPage;
+    private readonly AuthPage _authPage;
 
-    public App(MainPage mainPage)
+    public App(AuthPage authPage)
     {
         InitializeComponent();
-        _mainPage = mainPage;
+        _authPage = authPage;
     }
 
     protected override Window CreateWindow(IActivationState? activationState) =>
-        new(new NavigationPage(_mainPage)
+        new(new NavigationPage(_authPage)
         {
             BarBackgroundColor = Color.FromArgb("#737373"),
             BarTextColor = Color.FromArgb("#E6E6E6")

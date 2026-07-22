@@ -7,6 +7,20 @@ namespace HatakAlert_Mob_App.Services;
 
 public sealed class NavigationService(IServiceProvider services) : INavigationService
 {
+    public async Task GoToVerificationAsync()
+    {
+        if (GetNavigation() is { } navigation)
+            await navigation.PushAsync(services.GetRequiredService<MainPage>());
+    }
+
+    public async Task GoToQrScannerAsync(Action<string> onScanned)
+    {
+        var page = services.GetRequiredService<QrScannerPage>();
+        page.Initialize(onScanned);
+        if (GetNavigation() is { } navigation)
+            await navigation.PushAsync(page);
+    }
+
     public async Task GoToHomeAsync()
     {
         var navigation = Application.Current?.Windows.FirstOrDefault()?.Page?.Navigation;

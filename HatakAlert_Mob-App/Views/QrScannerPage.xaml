@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:zxing="clr-namespace:ZXing.Net.Maui.Controls;assembly=ZXing.Net.Maui.Controls"
+             x:Class="HatakAlert_Mob_App.Views.QrScannerPage"
+             BackgroundColor="#081B52">
+    <Grid RowDefinitions="80,*">
+        <Grid Padding="20,22" ColumnDefinitions="40,*"><Label Text="←" TextColor="White" FontSize="27"><Label.GestureRecognizers><TapGestureRecognizer Tapped="OnBackTapped" /></Label.GestureRecognizers></Label><Label Grid.Column="1" Text="Scan National ID QR" TextColor="White" FontSize="18" FontAttributes="Bold" HorizontalTextAlignment="Center" /></Grid>
+        <Grid Grid.Row="1">
+            <zxing:CameraBarcodeReaderView x:Name="CameraView" BarcodesDetected="OnBarcodesDetected" />
+            <Border WidthRequest="260" HeightRequest="260" BackgroundColor="Transparent" Stroke="#F7CA19" StrokeThickness="3" HorizontalOptions="Center" VerticalOptions="Center"><Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape></Border>
+            <Label Text="Position the National ID QR inside the frame" TextColor="White" FontSize="11" HorizontalTextAlignment="Center" VerticalOptions="End" Margin="30,0,30,45" />
+        </Grid>
+    </Grid>
+</ContentPage>

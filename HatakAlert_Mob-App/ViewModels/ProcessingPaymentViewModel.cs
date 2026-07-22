@@ -29,6 +29,8 @@ public sealed class ProcessingPaymentViewModel(
     {
         IsProcessing = true;
         _paymentSession = await paymentService.CreatePaymentSessionAsync(towRecordId, paymentMethodId);
+        if (!string.IsNullOrWhiteSpace(_paymentSession.CheckoutUrl))
+            await Launcher.Default.OpenAsync(_paymentSession.CheckoutUrl);
         var result = await paymentService.GetPaymentResultAsync(_paymentSession.SessionId);
         IsProcessing = false;
         await navigationService.GoToPaymentResultAsync(result);

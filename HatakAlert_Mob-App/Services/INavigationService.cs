@@ -4,6 +4,8 @@ namespace HatakAlert_Mob_App.Services;
 
 public interface INavigationService
 {
+    Task GoToVerificationAsync();
+    Task GoToQrScannerAsync(Action<string> onScanned);
     Task GoToHomeAsync();
     Task GoToChatAsync();
     Task GoToSearchPlateAsync();

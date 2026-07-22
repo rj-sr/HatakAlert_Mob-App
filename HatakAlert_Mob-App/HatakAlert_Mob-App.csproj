@@ -54,9 +54,9 @@
 		          BaseSize="148,138" />
 
 		<!-- Splash Screen -->
-		<MauiSplashScreen Include="Resources\AppIcon\logo.png"
+		<MauiSplashScreen Include="Resources\Splash\splash_screen.png"
 		                  Color="#0B45ED"
-		                  BaseSize="148,138" />
+		                  BaseSize="360,800" />
 
 		<!-- Images -->
 		<MauiImage Include="Resources\Images\*"
@@ -74,6 +74,7 @@
 		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.0" />
 		<PackageReference Include="Onion.Maui.GoogleMaps" Version="6.4.0" />
+		<PackageReference Include="ZXing.Net.Maui.Controls" Version="0.10.3" />
 	</ItemGroup>
 
 </Project>
